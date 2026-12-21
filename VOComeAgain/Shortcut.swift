@@ -26,11 +26,12 @@ struct Shortcut: Codable, Equatable {
     var modifiers: UInt
     var keyName: String
 
-    /// Command Option Shift H. Avoids Control Option, which are VoiceOver's keys.
+    /// Control Command Grave Accent. Avoids Control Option, which are VoiceOver's
+    /// keys: with Command and Grave Accent they move an object.
     static let defaultShortcut = Shortcut(
-        keyCode: UInt16(kVK_ANSI_H),
-        modifiers: NSEvent.ModifierFlags([.command, .option, .shift]).rawValue,
-        keyName: "H"
+        keyCode: UInt16(kVK_ANSI_Grave),
+        modifiers: NSEvent.ModifierFlags([.control, .command]).rawValue,
+        keyName: "`"
     )
 
     static let usageNote = "Press the shortcut again while the history is in front to hide it. "
@@ -63,7 +64,7 @@ struct Shortcut: Codable, Equatable {
         if flags.contains(.option) { parts.append("Option") }
         if flags.contains(.shift) { parts.append("Shift") }
         if flags.contains(.command) { parts.append("Command") }
-        parts.append(keyName)
+        parts.append(keyName == "`" ? "Grave Accent" : keyName)
         return parts.joined(separator: " ")
     }
 

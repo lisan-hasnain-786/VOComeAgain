@@ -20,7 +20,7 @@ If either step is missing, the window says so and has a button that opens the ri
 
 ## Use it
 
-Press Command Option Shift H in any app, or Command Tab to VOComeAgain. The history is one text document with a line for each phrase, oldest at the top. The shortcut puts you on the newest line, at the bottom.
+Press Control Command Grave Accent (the key above Tab on US keyboards) in any app, or Command Tab to VOComeAgain. The history is one text document with a line for each phrase, oldest at the top. The shortcut puts you on the newest line, at the bottom.
 
 - Up and Down Arrow read by line.
 - Left and Right Arrow read by character. Add Option to read by word.

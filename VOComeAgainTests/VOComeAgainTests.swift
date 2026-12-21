@@ -69,7 +69,7 @@ final class ShortcutTests: XCTestCase {
     func testDefaultAvoidsVoiceOverKeys() {
         let flags = Shortcut.defaultShortcut.flags
         XCTAssertFalse(flags.contains(.control) && flags.contains(.option))
-        XCTAssertEqual(Shortcut.defaultShortcut.spokenString, "Option Shift Command H")
+        XCTAssertEqual(Shortcut.defaultShortcut.spokenString, "Control Command Grave Accent")
     }
 }
 
