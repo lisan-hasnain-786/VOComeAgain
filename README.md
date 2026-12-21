@@ -2,6 +2,13 @@
 
 VOComeAgain keeps a history of what VoiceOver says on your Mac. Press a shortcut, read back through it line by line, word by word or character by character, and copy what you need. It works entirely from the keyboard, and your history stays on your Mac and is erased when you quit.
 
+## Install
+
+1. Download `VOComeAgain.dmg` from the [latest release](https://github.com/lisan-hasnain-786/VOComeAgain/releases/latest).
+2. Open it and copy VOComeAgain to the Applications folder.
+3. Open VOComeAgain. macOS blocks it the first time, because it is not notarized by Apple.
+4. Open System Settings, choose Privacy & Security, find the message about VOComeAgain and choose Open Anyway.
+
 ## Set up
 
 VOComeAgain needs macOS 14 or later.

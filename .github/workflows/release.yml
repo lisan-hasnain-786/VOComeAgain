@@ -1,0 +1,43 @@
+name: Test and release
+
+# Tests every push to main. When the version in the project has no release yet,
+# also builds the DMG and publishes it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test
+        run: xcodebuild test -project VOComeAgain.xcodeproj -scheme VOComeAgain -destination "platform=macOS"
+      - name: Build the DMG
+        run: xcodebuild build -project VOComeAgain.xcodeproj -scheme "Make DMG" -configuration Release -destination "generic/platform=macOS"
+      - name: Check the DMG
+        run: |
+          hdiutil attach dist/VOComeAgain.dmg -nobrowse -readonly -mountpoint /tmp/dmg
+          codesign --verify --deep --strict --verbose=2 /tmp/dmg/VOComeAgain.app
+          archs="$(lipo -archs /tmp/dmg/VOComeAgain.app/Contents/MacOS/VOComeAgain)"
+          echo "Runs on: $archs"
+          [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]
+          hdiutil detach /tmp/dmg
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(xcodebuild -project VOComeAgain.xcodeproj -target VOComeAgain -configuration Release -showBuildSettings 2>/dev/null | awk '$1 == "MARKETING_VERSION" {print $3; exit}')"
+          test -n "$version"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released"
+            exit 0
+          fi
+          gh release create "v$version" dist/VOComeAgain.dmg --target "$GITHUB_SHA" --title "VOComeAgain $version" --notes "Speech history for VoiceOver on Mac. Needs macOS 14 or later.
+
+          This app is not notarized by Apple, so macOS blocks it the first time. The Install section of the README explains how to open it."
