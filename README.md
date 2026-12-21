@@ -5,9 +5,11 @@ VOComeAgain keeps a history of what VoiceOver says on your Mac. Press a shortcut
 ## Install
 
 1. Download `VOComeAgain.dmg` from the [latest release](https://github.com/lisan-hasnain-786/VOComeAgain/releases/latest).
-2. Open it and copy VOComeAgain to the Applications folder.
-3. Open VOComeAgain. macOS blocks it the first time, because it is not notarized by Apple.
-4. Open System Settings, choose Privacy & Security, find the message about VOComeAgain and choose Open Anyway.
+2. Open it and copy VOComeAgain to your Applications folder.
+3. Open VOComeAgain. macOS blocks it the first time, because it is not notarized by Apple. Close that message.
+4. Open System Settings, go to Privacy & Security, and find the message about VOComeAgain. Choose Open Anyway and confirm.
+
+After that it opens normally. You may need to choose Open Anyway again when you install a new version.
 
 ## Set up
 
