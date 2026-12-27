@@ -22,6 +22,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         HotKeyManager.shared.onPress = { [weak self] in self?.toggle() }
         HotKeyManager.shared.apply(AppSettings.shared.shortcut)
 
+        // Closing the last window goes back to the app you were in, as Escape does.
+        NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { [weak self] _ in
+            // The closing window still counts as visible, so look on the next turn.
+            DispatchQueue.main.async {
+                guard let self, NSApp.isActive,
+                      ![self.history.window, self.settingsWindow].contains(where: { $0?.isVisible == true }) else { return }
+                NSApp.hide(nil)
+            }
+        }
+
         history.openAtNewest()
         NSApp.activate(ignoringOtherApps: true)
         monitor.start()

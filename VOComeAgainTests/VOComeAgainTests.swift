@@ -134,4 +134,21 @@ final class HistoryWindowTests: XCTestCase {
         XCTAssertEqual(controller.history.phrases.count, 500)
         XCTAssertEqual(copied, "Send button")
     }
+
+    /// Command Delete in the Find field deletes what was typed there.
+    func testClearHistoryIsOffWhileTypingInFind() throws {
+        let window = try XCTUnwrap(controller.window)
+        let clear = NSMenuItem(title: "Clear History", action: #selector(HistoryWindowController.clearHistory(_:)), keyEquivalent: "")
+        window.makeFirstResponder(text)
+        XCTAssertTrue(controller.validateMenuItem(clear))
+
+        let find = NSTextField(frame: NSRect(x: 0, y: 0, width: 100, height: 22))
+        window.contentView?.addSubview(find)
+        XCTAssertTrue(window.makeFirstResponder(find))
+        XCTAssertFalse(controller.validateMenuItem(clear))
+
+        window.makeFirstResponder(text)
+        controller.clearHistory(nil)
+        XCTAssertFalse(controller.validateMenuItem(clear), "There is nothing left to clear")
+    }
 }
