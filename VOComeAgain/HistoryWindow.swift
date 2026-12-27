@@ -39,7 +39,7 @@ final class KeyboardButton: NSButton {
     }
 }
 
-final class HistoryWindowController: NSWindowController, NSTextViewDelegate {
+final class HistoryWindowController: NSWindowController, NSTextViewDelegate, NSMenuItemValidation {
     var onHide: (() -> Void)?
     private(set) var history = PhraseHistory()
     private var shown: [Phrase] = []
@@ -120,6 +120,13 @@ final class HistoryWindowController: NSWindowController, NSTextViewDelegate {
         history.clear()
         refresh()
         Announcer.say("History cleared")
+    }
+
+    /// Command Delete also deletes typed text. In the Find field it must do that, not clear the history.
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        guard item.action == #selector(clearHistory(_:)) else { return true }
+        let typing = window?.firstResponder is NSText && window?.firstResponder !== textView
+        return !typing && !textView.string.isEmpty
     }
 
     @objc private func fixProblem(_ sender: Any?) {

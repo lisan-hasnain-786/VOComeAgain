@@ -1,0 +1,15 @@
+name: Test
+
+# Tests every pull request. Publishes nothing.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: xcodebuild test -project VOComeAgain.xcodeproj -scheme VOComeAgain -destination "platform=macOS"
